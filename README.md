@@ -55,7 +55,6 @@ The initial version was generated with Claude (Anthropic).
 
 <!-- Add your own Code0 activities below (3 to 5), only after doing them. -->
 ### Code0 activities
-**Task / Prompt used / How Code0 helped / What I checked or fixed / Outcome**
 
 **Understanding:** "Explain how a request travels from ApplicationForm.jsx to MongoDB." Traced the path manually: `ApplicationForm` calls `onAdd`, `App.run` invokes `api.create`, `api.js` sends `POST /api/applications`, Express validates/routes the body, Mongoose `Application` applies schema rules, and MongoDB persists it. Response data is returned through Express and reloads the list. Verified the route, model, and response flow in the source.
 
