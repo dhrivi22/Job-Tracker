@@ -53,10 +53,26 @@ With MongoDB running: `cd server && npm test`. Seven API tests cover create, val
 
 ### Code0 activities
 
-**Understanding:** "Explain how a request travels from ApplicationForm.jsx to MongoDB." Traced the path manually: `ApplicationForm` calls `onAdd`, `App.run` invokes `api.create`, `api.js` sends `POST /api/applications`, Express validates/routes the body, Mongoose `Application` applies schema rules, and MongoDB persists it. Response data is returned through Express and reloads the list. Verified the route, model, and response flow in the source.
+### 1. Understanding the Full-Stack Request Flow
+* **Prompt used:** `"Explain how a request travels from ApplicationForm.jsx to MongoDB."`
+* **How Code0 helped:** Mapped the end-to-end execution path across the React frontend, Vite `/api` proxy, Express router, and Mongoose model.
+* **What I checked or fixed:** Manually traced the exact chain in the codebase (`ApplicationForm.jsx` calling `onAdd` → `App.jsx` invoking `api.create` → `api.js` sending `POST /api/applications` → Express route validation → Mongoose `Application` schema enforcement → MongoDB persistence and list refresh).
+* **Outcome:** Confirmed how client inputs, validation errors, and response payloads flow across layers before adding new features.
 
-**Search feature:** "Add a search box that filters applications by company or role." Added case-insensitive company/role matching and combined it with the existing status filter. Checked mixed case, unmatched text, and search plus status filtering.
+### 2. Search Filter by Company or Role
+* **Prompt used:** `"Add a search box that filters applications by company or role."`
+* **How Code0 helped:** Generated a case-insensitive search input and filtering logic integrated with the existing application list state.
+* **What I checked or fixed:** Tested mixed-case queries, unmatched search terms, and combining text search with active status filter tabs (`Applied`, `Assessment`, `Interview`, `Offer`, `Rejected`) to make sure live counts and filtered results stayed consistent.
+* **Outcome:** Users can search by company name or role in real time alongside status filtering.
 
-**Edit feature:** "Let me edit an existing application, using the existing PUT route." Added inline edit controls for company, role, deadline, and notes. Saving uses `PUT /api/applications/:id`; failed validation keeps the edit form open and shows the server error, and successful updates persist across refreshes. Checked invalid company/role values and refresh behavior.
+### 3. Inline Application Editing
+* **Prompt used:** `"Let me edit an existing application, using the existing PUT route."`
+* **How Code0 helped:** Scaffolded inline edit controls for `company`, `role`, `deadline`, and `notes` wired to `PUT /api/applications/:id`.
+* **What I checked or fixed:** Verified that submitting invalid fields keeps the edit form open and surfaces the server validation error, and confirmed that valid edits persist across full page refreshes.
+* **Outcome:** Added full in-place editing without duplicating backend routes or losing validation feedback.
 
-**API testing:** "Add an API test that rejects a company name over 100 characters." Added a focused test that posts a 101-character company name and expects `400 Bad Request`. The model already enforces `maxlength: 100`; test execution requires MongoDB at `mongodb://127.0.0.1:27017` or `TEST_MONGO_URI`.
+### 4. Backend API Validation Test for Company Length
+* **Prompt used:** `"Add an API test that rejects a company name over 100 characters."`
+* **How Code0 helped:** Wrote a targeted integration test posting a 101-character `company` value and asserting a `400 Bad Request` response.
+* **What I checked or fixed:** Verified that the Mongoose schema enforces `maxlength: 100`, ran the full suite with `cd server && npm test` against MongoDB, and temporarily removed `maxlength` to confirm the test reliably fails when the constraint is absent.
+* **Outcome:** Expanded the backend test suite to 7 automated API tests covering boundary validation.
